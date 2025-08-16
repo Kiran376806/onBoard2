@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/nav_home">
+
+    <fragment
+        android:id="@+id/nav_home"
+       android:name="com.example.auracon.ui.home"
+        android:label="Home"
+        tools:layout="@layout/fragment_home" />
+
+    <fragment
+        android:id="@+id/nav_myprofile"
+       android:name="com.example.auracon.ui.myprofile"
+        android:label="My Profile"
+        tools:layout="@layout/fragment_myprofile" />
+
+    <fragment
+        android:id="@+id/nav_mysociety"
+        android:name="com.example.auracon.ui.mysociety"
+        android:label="My Society"
+        tools:layout="@layout/fragment_mysociety" />
+
+    <fragment
+        android:id="@+id/nav_societyfund"
+        android:name="com.example.auracon.ui.societyfund"
+        android:label="Society Fund"
+        tools:layout="@layout/fragment_societyfund" />
+
+    <fragment
+        android:id="@+id/nav_aboutus"
+        android:name="com.example.auracon.ui.aboutus"
+        android:label="About Us"
+        tools:layout="@layout/fragment_aboutus" />
+
+    <fragment
+        android:id="@+id/nav_logout"
+        android:name="com.example.auracon.ui.logout"
+        android:label="Logout"
+        tools:layout="@layout/fragment_logout" />
+</navigation>
