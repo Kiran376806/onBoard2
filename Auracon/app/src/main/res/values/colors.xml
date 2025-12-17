@@ -5,6 +5,21 @@
     <color name="purple_700">#FF3700B3</color>
     <color name="teal_200">#FF03DAC5</color>
     <color name="teal_700">#FF018786</color>
-    <color name="black">#FF000000</color>
+    <color name="black">#E3E0EB</color>
     <color name="white">#FFFFFFFF</color>
-</resources>
+
+
+
+
+
+
+        <color name="colorPrimary">#0D47A1</color>
+        <color name="colorAccent">#1E88E5</color>
+        <color name="colorBackground">#F5F7FA</color>
+        <color name="colorTextLight">#757575</color>
+
+        <color name="grayBorder">#E0E0E0</color>
+
+
+
+    </resources>

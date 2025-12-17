@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Search -->
+    <EditText
+        android:id="@+id/etSearchReport"
+        android:hint="Search medicines..."
+        android:padding="12dp"
+        android:background="@drawable/et_bg"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Summary cards -->
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:weightSum="4">
+
+        <TextView
+            android:id="@+id/tvTotalMedicines"
+            android:text="Total: 0"
+            android:gravity="center"
+            android:layout_weight="1"
+            android:padding="12dp"
+            android:background="@color/light_gray"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/tvTotalQuantity"
+            android:text="Stock: 0"
+            android:gravity="center"
+            android:layout_weight="1"
+            android:padding="12dp"
+            android:background="@color/light_gray"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/tvTotalPrice"
+            android:text="Value: 0"
+            android:gravity="center"
+            android:layout_weight="1"
+            android:padding="12dp"
+            android:background="@color/light_gray"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/tvTotalGrowth"
+            android:text="Growth: 0"
+            android:gravity="center"
+            android:layout_weight="1"
+            android:padding="12dp"
+            android:background="@color/light_gray"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"/>
+    </LinearLayout>
+
+    <!-- Wrap RecyclerView + Button in ScrollView -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- RecyclerView -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvReport"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <!-- Export / Share button -->
+            <Button
+                android:id="@+id/btnExportReport"
+                android:text="Export / Share Report"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -13,16 +13,30 @@
         android:theme="@style/Theme.Auracon">
 
         <activity
+            android:name=".ui.project3_activity"
+            android:exported="true" />
+
+        <activity
+            android:name=".ui.project2_activity"
+            android:exported="true" />
+
+        <activity
+            android:name=".ui.project1_activity"
+            android:exported="true" />
+
+        <activity
             android:name=".MainActivity"
             android:exported="true"
             android:label="@string/app_name"
-            android:theme="@style/Theme.Auracon.NoActionBar">
+            android:theme="@style/Theme.Auracon">
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
         </activity>
+
     </application>
 
 </manifest>

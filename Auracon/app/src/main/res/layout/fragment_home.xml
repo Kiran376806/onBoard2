@@ -5,55 +5,31 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="#E9E4E2"
+    android:background="#E2E0E7"
     tools:context=".MainActivity">
 
+
+
+    <!-- Main Content -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-
         android:padding="16dp">
 
-        <!-- Notification Bell -->
-        <ImageView
-            android:id="@+id/ivNotification"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:layout_gravity="right"
-            android:src="@drawable/notification"
-
-            android:layout_alignParentEnd="true"
-            android:contentDescription="Notifications" />
-
-
-        <!-- Header Section -->
-        <TextView
-            android:id="@+id/appTitle"
-            android:layout_width="208dp"
-            android:layout_height="match_parent"
-            android:layout_gravity="center"
-            android:layout_marginBottom="8dp"
-            android:text="AURACON"
-            android:textSize="24sp"
-            android:textStyle="bold" />
-
         <!-- Search Bar -->
-
-
         <EditText
             android:id="@+id/searchBar"
-            android:layout_width="312dp"
-            android:layout_height="63dp"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
             android:layout_marginBottom="16dp"
             android:background="@drawable/search_bg"
             android:hint="Search by project, locality, builder"
-            android:paddingStart="16dp"
+            android:paddingStart="10dp"
             android:paddingEnd="16dp"
             android:textColorHint="@color/black" />
 
-
-
+        <!-- “Searched For” text -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -62,6 +38,7 @@
             android:textSize="12sp"
             android:textColor="#8b8ea0" />
 
+        <!-- Chips Row -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -74,7 +51,6 @@
                 android:layout_height="32dp"
                 android:layout_marginEnd="8dp"
                 android:gravity="center_vertical"
-                android:background="@drawable/chip_bg"
                 android:text="Developed" />
 
             <TextView
@@ -83,7 +59,6 @@
                 android:layout_height="32dp"
                 android:layout_marginEnd="8dp"
                 android:gravity="center_vertical"
-                android:background="@drawable/chip_bg"
                 android:text="Houses" />
 
             <TextView
@@ -91,12 +66,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="32dp"
                 android:gravity="center_vertical"
-                android:background="@drawable/chip_bg"
                 android:text="2 BHK" />
         </LinearLayout>
 
-
-
+        <!-- Horizontal Scroll Banners -->
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="200dp"
@@ -109,170 +82,148 @@
                 android:orientation="horizontal"
                 android:paddingEnd="8dp">
 
+                <ImageView
+                    android:layout_width="350dp"
+                    android:layout_height="190dp"
+                    android:src="@drawable/ban1"
+                    android:scaleType="centerCrop"
+                    android:layout_marginEnd="8dp" />
 
-                <ImageView android:layout_width="350dp" android:layout_height="190dp" android:src="@drawable/ban1" android:scaleType="centerCrop" android:layout_marginEnd="8dp"/>
-                <ImageView android:layout_width="350dp" android:layout_height="190dp" android:src="@drawable/ban2" android:scaleType="centerCrop" android:layout_marginEnd="8dp"/>
-                <ImageView android:layout_width="350dp" android:layout_height="190dp" android:src="@drawable/ban3" android:scaleType="centerCrop" android:layout_marginEnd="8dp"/>
+                <ImageView
+                    android:layout_width="350dp"
+                    android:layout_height="190dp"
+                    android:src="@drawable/ban2"
+                    android:scaleType="centerCrop"
+                    android:layout_marginEnd="8dp" />
+
+                <ImageView
+                    android:layout_width="350dp"
+                    android:layout_height="190dp"
+                    android:src="@drawable/ban3"
+                    android:scaleType="centerCrop"
+                    android:layout_marginEnd="8dp" />
             </LinearLayout>
         </HorizontalScrollView>
 
-        <!-- Project 1 Card -->
-        <androidx.cardview.widget.CardView
-            android:id="@+id/projectCard1"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_marginBottom="16dp"
-            app:cardBackgroundColor="@color/material_dynamic_neutral99"
-            app:cardCornerRadius="8dp"
-            app:cardElevation="4dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
 
-                <TextView
-                    android:id="@+id/projectTitle12"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="YOUR INTEREST IN PROPERTY"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
+        <TextView
+            android:id="@+id/projectTitle12"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="YOUR INTEREST IN PROPERTY"
+            android:textSize="18sp"
+            android:textStyle="bold" />
 
 
 
-                <ImageView
-                    android:id="@+id/projectImage1"
-                    android:layout_width="match_parent"
-                    android:layout_height="200dp"
-                    android:src="@drawable/project1"
-                    android:layout_marginTop="16dp"
-                    android:scaleType="centerCrop" />
+        <ImageView
+            android:id="@+id/projectImage1"
+            android:layout_width="500dp"
+            android:layout_height="200dp"
+            android:src="@drawable/project1"
+            android:layout_marginTop="16dp"
+            android:scaleType="centerCrop" />
 
-                <TextView
-                    android:id="@+id/projectTitle1"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Project - 1"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
+        <TextView
+            android:id="@+id/projectTitle1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Project - 1"
+            android:textSize="18sp"
+            android:textStyle="bold" />
 
+        <TextView
+            android:id="@+id/projectLocation1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
 
+            android:text="Cidco N2 Aurangabad, Maharashtra - 431001"
+            android:textSize="14sp"
+            android:layout_marginTop="8dp" />
 
-                <TextView
-                    android:id="@+id/projectLocation1"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-
-                    android:text="Cidco N2 Aurangabad, Maharashtra - 431001"
-                    android:textSize="14sp"
-                    android:layout_marginTop="8dp" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginTop="8dp"
-                    android:weightSum="2">
-
-                    <TextView
-                        android:id="@+id/price2BHK1"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="2 BHK  - 3 BHK"
-                        android:textSize="16sp" />
-
-
-                </LinearLayout>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="1250 Sq.Ft. To 1627 Sq. Ft. (Carpet)"
-                    android:textSize="14sp" />
-
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
-
-        <!-- Project 2 Card -->
-        <androidx.cardview.widget.CardView
-            android:id="@+id/projectCard2"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            app:cardCornerRadius="8dp"
-            app:cardElevation="4dp">
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp"
+            android:weightSum="2">
+
+            <TextView
+                android:id="@+id/price2BHK1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="2 BHK  - 3 BHK"
+                android:textSize="16sp" />
+
+
+        </LinearLayout>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1250 Sq.Ft. To 1627 Sq. Ft. (Carpet)"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+
+
+            <ImageView
+                android:id="@+id/projectImage2"
+                android:layout_width="500dp"
+                android:layout_height="200dp"
+                android:src="@drawable/project2"
+                android:layout_marginTop="16dp"
+                android:scaleType="centerCrop" />
+
+            <TextView
+                android:id="@+id/projectTitle2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Project - 2"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/projectLocation2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cidco N2 Aurangabad, Maharashtra - 431001"
+                android:textSize="14sp"
+                android:layout_marginTop="8dp" />
+
+
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
-
-
-
-                <ImageView
-                    android:id="@+id/projectImage2"
-                    android:layout_width="match_parent"
-                    android:layout_height="200dp"
-                    android:src="@drawable/project2"
-                    android:layout_marginTop="16dp"
-                    android:scaleType="centerCrop" />
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp"
+                android:weightSum="2">
 
                 <TextView
-                    android:id="@+id/projectTitle2"
-                    android:layout_width="wrap_content"
+                    android:id="@+id/price2BHK2"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Project - 2"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/projectLocation2"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Cidco N2 Aurangabad, Maharashtra - 431001"
-                    android:textSize="14sp"
-                    android:layout_marginTop="8dp" />
-
-
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginTop="8dp"
-                    android:weightSum="2">
-
-                    <TextView
-                        android:id="@+id/price2BHK2"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="2 BHK - 3 BHK "
-                        android:textSize="16sp" />
+                    android:layout_weight="1"
+                    android:text="2 BHK - 3 BHK "
+                    android:textSize="16sp" />
 
 
 
 
-                </LinearLayout>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="1250 Sq.Ft. To 1627 Sq. Ft. (Carpet)"
-                    android:textSize="14sp" />
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
-
-    <!-- Project 3 Card -->
-    <androidx.cardview.widget.CardView
-        android:id="@+id/projectCard3"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:cardCornerRadius="8dp"
-        app:cardElevation="4dp"
-        android:layout_marginBottom="16dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1250 Sq.Ft. To 1627 Sq. Ft. (Carpet)"
+                android:textSize="14sp" />
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -332,8 +283,9 @@
                 android:textSize="14sp" />
 
         </LinearLayout>
-    </androidx.cardview.widget.CardView>
+
 
     </LinearLayout>
+
 
 </ScrollView>
