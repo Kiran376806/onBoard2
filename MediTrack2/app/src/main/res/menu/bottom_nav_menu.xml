@@ -3,27 +3,27 @@
 
     <item
         android:id="@+id/navigation_home"
-        android:icon="@drawable/ic_home_black_24dp"
+        android:icon="@drawable/home"
         android:title="@string/title_home" />
 
     <item
         android:id="@+id/navigation_alert"
-        android:icon="@drawable/ic_home_black_24dp"
+        android:icon="@drawable/bell"
         android:title="Alert" />
 
     <item
         android:id="@+id/navigation_medicine"
-        android:icon="@drawable/ic_home_black_24dp"
+        android:icon="@drawable/medicine"
         android:title="medicine" />
 
     <item
         android:id="@+id/navigation_report"
-        android:icon="@drawable/ic_home_black_24dp"
+        android:icon="@drawable/report"
         android:title="report" />
 
     <item
         android:id="@+id/navigation_profile"
-        android:icon="@drawable/ic_home_black_24dp"
+        android:icon="@drawable/profile"
         android:title="profile" />
 
 

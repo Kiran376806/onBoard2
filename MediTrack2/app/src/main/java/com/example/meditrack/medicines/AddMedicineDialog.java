@@ -32,7 +32,7 @@ public class AddMedicineDialog extends Dialog {
 
         // Remove title bar
         requestWindowFeature(Window.FEATURE_NO_TITLE);
-        setContentView(R.layout.dialog_add_medicine);
+        setContentView(R.layout.activity_add_medicine);
         setCancelable(true);
 
         // Make dialog full screen

@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
     android:padding="16dp">
 
     <LinearLayout
@@ -9,97 +11,107 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <!-- TITLE -->
+        <!-- Title -->
         <TextView
             android:text="Edit Medicine"
-            android:textSize="20sp"
+            android:textSize="22sp"
             android:textStyle="bold"
-            android:textColor="@color/black"
+            android:textColor="#111827"
             android:layout_marginBottom="16dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"/>
 
-        <!-- MEDICINE NAME -->
-        <EditText
-            android:id="@+id/etName"
-            android:hint="Medicine Name"
-            android:inputType="textCapWords"
-            android:background="@drawable/et_bg"
-            android:padding="12dp"
-            android:layout_marginBottom="12dp"
+        <!-- Card -->
+        <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="6dp"
+            android:layout_marginBottom="20dp">
 
-        <!-- BATCH -->
-        <EditText
-            android:id="@+id/etBatch"
-            android:hint="Batch Number"
-            android:inputType="text"
-            android:background="@drawable/et_bg"
-            android:padding="12dp"
-            android:layout_marginBottom="12dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            <LinearLayout
+                android:orientation="vertical"
+                android:padding="18dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
 
-        <!-- EXPIRY -->
-        <EditText
-            android:id="@+id/etExpiry"
-            android:hint="Expiry Date (dd/MM/yyyy)"
-            android:inputType="text"
-            android:background="@drawable/et_bg"
-            android:padding="12dp"
-            android:layout_marginBottom="12dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+                <EditText
+                    android:id="@+id/etName"
+                    android:hint="Medicine Name"
+                    android:inputType="textCapWords"
+                    android:background="@drawable/et_bg"
+                    android:padding="14dp"
+                    android:layout_marginBottom="12dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
 
-        <!-- QUANTITY -->
-        <EditText
-            android:id="@+id/etQty"
-            android:hint="Quantity"
-            android:inputType="number"
-            android:background="@drawable/et_bg"
-            android:padding="12dp"
-            android:layout_marginBottom="12dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+                <EditText
+                    android:id="@+id/etBatch"
+                    android:hint="Batch Number"
+                    android:background="@drawable/et_bg"
+                    android:padding="14dp"
+                    android:layout_marginBottom="12dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
 
-        <!-- PRICE -->
-        <EditText
-            android:id="@+id/etPrice"
-            android:hint="Price"
-            android:inputType="numberDecimal"
-            android:background="@drawable/et_bg"
-            android:padding="12dp"
-            android:layout_marginBottom="20dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+                <EditText
+                    android:id="@+id/etExpiry"
+                    android:hint="Expiry Date (dd/MM/yyyy)"
+                    android:background="@drawable/et_bg"
+                    android:padding="14dp"
+                    android:layout_marginBottom="12dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
 
-        <!-- BUTTONS -->
-        <LinearLayout
-            android:orientation="horizontal"
-            android:gravity="end"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+                <EditText
+                    android:id="@+id/etQty"
+                    android:hint="Quantity"
+                    android:inputType="number"
+                    android:background="@drawable/et_bg"
+                    android:padding="14dp"
+                    android:layout_marginBottom="12dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
 
-            <Button
-                android:id="@+id/btnCancel"
-                android:text="Cancel"
-                android:textAllCaps="false"
-                android:backgroundTint="#757575"
-                android:textColor="@color/white"
-                android:layout_marginEnd="8dp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
+                <EditText
+                    android:id="@+id/etPrice"
+                    android:hint="Price"
+                    android:inputType="numberDecimal"
+                    android:background="@drawable/et_bg"
+                    android:padding="14dp"
+                    android:layout_marginBottom="20dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
 
-            <Button
-                android:id="@+id/btnUpdate"
-                android:text="Update"
-                android:textAllCaps="false"
-                android:backgroundTint="@color/primary"
-                android:textColor="@color/white"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
-        </LinearLayout>
+                <!-- Buttons -->
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:gravity="end"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <Button
+                        android:id="@+id/btnCancel"
+                        android:text="Cancel"
+                        android:textAllCaps="false"
+                        android:backgroundTint="#9CA3AF"
+                        android:textColor="#FFFFFF"
+                        android:layout_marginEnd="10dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"/>
+
+                    <Button
+                        android:id="@+id/btnUpdate"
+                        android:text="Update Medicine"
+                        android:textAllCaps="false"
+                        android:backgroundTint="#2563EB"
+                        android:textColor="#FFFFFF"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"/>
+                </LinearLayout>
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
 
     </LinearLayout>
 </ScrollView>

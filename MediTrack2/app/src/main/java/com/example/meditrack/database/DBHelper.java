@@ -107,5 +107,8 @@ public class DBHelper extends SQLiteOpenHelper {
         db.delete("users", null, null);
     }
 
+    }
 
-}
+
+
+

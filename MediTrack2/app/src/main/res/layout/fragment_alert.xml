@@ -1,104 +1,79 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
-    android:padding="16dp"
+    android:background="#F8FAFC"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- Search Bar -->
+    <!-- Header -->
+    <LinearLayout
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:text="Alerts &amp; Notifications"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#111827"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/tvAlertCount"
+            android:text="10 active alerts"
+            android:textSize="13sp"
+            android:textColor="#6B7280"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+    </LinearLayout>
+
+    <!-- Search -->
     <EditText
         android:id="@+id/etSearchAlert"
         android:hint="Search medicines..."
-        android:padding="12dp"
+        android:padding="14dp"
         android:background="@drawable/et_bg"
+        android:layout_margin="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <!-- Tabs -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"/>
+        app:tabIndicatorColor="#16A34A"
+        app:tabIndicatorHeight="3dp"
+        app:tabSelectedTextColor="#16A34A"
+        app:tabTextColor="#374151"
+        app:tabMode="fixed">
 
-    <!-- Horizontal cards container -->
-    <LinearLayout
-        android:orientation="horizontal"
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Expiring (5)"
+            />
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Low Stock (5)" />
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Expired (2)" />
+    </com.google.android.material.tabs.TabLayout>
+
+    <!-- Alerts List -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvAlerts"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:weightSum="3"
-        android:gravity="top">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="12dp"/>
 
-        <!-- Expired Card -->
-        <LinearLayout
-            android:orientation="vertical"
-            android:layout_weight="1"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:padding="8dp"
-            android:background="@drawable/et_bg">
-
-            <TextView
-                android:id="@+id/tvExpiredCount"
-                android:text="Expired: 0"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="@color/Red"
-                android:gravity="center"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvExpired"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"/>
-        </LinearLayout>
-
-        <!-- Expiring Soon Card -->
-        <LinearLayout
-            android:orientation="vertical"
-            android:layout_weight="1"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:padding="8dp"
-            android:background="@drawable/et_bg">
-
-            <TextView
-                android:id="@+id/tvExpiringCount"
-                android:text="Expiring Soon: 0"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="@color/light_gray"
-                android:gravity="center"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvExpiring"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"/>
-        </LinearLayout>
-
-        <!-- Low Stock Card -->
-        <LinearLayout
-            android:orientation="vertical"
-            android:layout_weight="1"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:padding="8dp"
-            android:background="@drawable/et_bg">
-
-            <TextView
-                android:id="@+id/tvLowStockCount"
-                android:text="Low Stock: 0"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="@color/blue"
-                android:gravity="center"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvLowStock"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"/>
-        </LinearLayout>
-    </LinearLayout>
 </LinearLayout>

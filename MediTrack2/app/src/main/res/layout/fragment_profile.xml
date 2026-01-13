@@ -2,200 +2,200 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
     android:background="@color/white">
 
     <LinearLayout
         android:orientation="vertical"
-        android:padding="20dp"
+        android:padding="16dp"
         android:background="@color/white"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <!-- PROFILE CARD -->
+        <!-- PROFILE HEADER -->
+        <LinearLayout
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@color/white"
+            android:layout_marginBottom="12dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/imgProfile"
+                android:src="@drawable/profile"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:scaleType="centerCrop" />
+
+            <TextView
+                android:id="@+id/tvName"
+                android:text="User Name"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:layout_marginTop="8dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:id="@+id/tvEmail"
+                android:text="user@email.com"
+                android:textSize="14sp"
+                android:textColor="@color/text_secondary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+        <!-- INFO CARD -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:elevation="6dp"
-            android:radius="16dp">
+            android:elevation="2dp"
+            android:background="@color/white"
+            android:radius="12dp"
+            android:layout_marginBottom="10dp">
 
             <LinearLayout
-                android:padding="20dp"
-                android:background="@color/white"
                 android:orientation="vertical"
+                android:padding="12dp"
+                android:background="@color/white"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
-
-                <!-- USER NAME -->
-                <TextView
-                    android:id="@+id/tvName"
-                    android:text="User Name"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/black"
-                    android:layout_marginBottom="6dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
-
-                <!-- EMAIL -->
-                <TextView
-                    android:id="@+id/tvEmail"
-                    android:text="user@email.com"
-                    android:textSize="14sp"
-                    android:textColor="@color/text_secondary"
-                    android:layout_marginBottom="8dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
 
                 <!-- PHONE -->
                 <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Phone"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_secondary"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:id="@+id/tvPhone"
                     android:text="+91 9876543210"
-                    android:textSize="14sp"
-                    android:textColor="@color/text_secondary"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
+                    android:textSize="16sp"
+                    android:textColor="@color/black"
+                    android:layout_marginBottom="8dp"/>
 
-        <!-- PHARMACY INFO CARD -->
-        <androidx.cardview.widget.CardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:elevation="6dp"
-            android:radius="16dp">
-
-            <LinearLayout
-                android:padding="20dp"
-                android:background="@color/white"
-                android:orientation="vertical"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
+                <!-- PHARMACY -->
                 <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:text="Pharmacy"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/text_secondary"
-                    android:layout_marginBottom="6dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
+                    android:textSize="12sp"
+                    android:textColor="@color/text_secondary"/>
 
                 <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:id="@+id/tvPharmacy"
                     android:text="MediCare Pharmacy"
                     android:textSize="16sp"
-                    android:textColor="@color/black"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
+                    android:textColor="@color/black"/>
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- EDIT PROFILE BUTTON -->
-        <Button
-            android:id="@+id/btnEditProfile"
-            android:text="Edit Profile"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:backgroundTint="@color/primary"
-            android:layout_marginBottom="16dp"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"/>
-
-        <!-- DARK MODE CARD -->
+        <!-- ACTION ROWS (WHATSAPP STYLE) -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:elevation="6dp"
-            android:radius="16dp">
+            android:elevation="2dp"
+            android:radius="12dp"
+            android:background="@color/white"
+            android:layout_marginBottom="10dp">
 
             <LinearLayout
-                android:padding="20dp"
+                android:orientation="vertical"
                 android:background="@color/white"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
-                <TextView
-                    android:text="Dark Mode"
+                <!-- EDIT PROFILE -->
+                <Button
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/btnEditProfile"
+                    android:text="Edit Profile"
+                    android:background="@color/white"
+                    android:backgroundTint="@color/white"
+                    android:textStyle="bold"
+                    android:textAlignment="center"
                     android:textSize="16sp"
-                    android:textColor="@color/black"
-                    android:layout_weight="1"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"/>
+                    android:padding="14dp"
+                    android:textColor="@color/primary"/>
 
-                <Switch
-                    android:id="@+id/switchDark"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#EEEEEE"/>
 
-        <!-- ABOUT CARD -->
-        <androidx.cardview.widget.CardView
-            android:id="@+id/tvAbout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:elevation="6dp"
-            android:radius="16dp">
+                <!-- DARK MODE -->
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:padding="14dp"
+                    android:gravity="center_vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
 
-            <LinearLayout
-                android:padding="20dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:background="@color/white"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                    <TextView
+                        android:text="Dark Mode"
+                        android:textSize="16sp"
+                        android:textColor="@color/black"
+                        android:layout_weight="1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"/>
 
+                    <Switch
+                        android:id="@+id/switchDark"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#EEEEEE"/>
+
+                <!-- ABOUT -->
                 <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/tvAbout"
                     android:text="About"
                     android:textSize="16sp"
-                    android:textColor="@color/black"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
+                    android:padding="14dp"
+                    android:textColor="@color/black"/>
 
-        <!-- HELP & SUPPORT CARD -->
-        <androidx.cardview.widget.CardView
-            android:id="@+id/tvHelp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:elevation="6dp"
-            android:radius="16dp">
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#EEEEEE"/>
 
-            <LinearLayout
-                android:padding="20dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:background="@color/white"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
+                <!-- HELP -->
                 <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/tvHelp"
                     android:text="Help &amp; Support"
                     android:textSize="16sp"
-                    android:textColor="@color/black"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
+                    android:padding="14dp"
+                    android:textColor="@color/black"/>
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- LOGOUT BUTTON -->
+
+        <!-- LOGOUT -->
         <Button
             android:id="@+id/btnLogout"
             android:text="Logout"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:backgroundTint="#DC1111"
-            android:layout_marginBottom="16dp"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:textColor="#DC1111"
+            android:padding="14dp"
             android:layout_width="match_parent"
-            android:layout_height="48dp"/>
+            android:layout_height="wrap_content"/>
     </LinearLayout>
 </ScrollView>

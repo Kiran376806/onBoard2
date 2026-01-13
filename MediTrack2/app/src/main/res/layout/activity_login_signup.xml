@@ -11,6 +11,7 @@
         android:layout_width="360dp"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
+        android:backgroundTint="@color/white"
         app:cardCornerRadius="20dp"
         app:cardElevation="10dp">
 
@@ -60,6 +61,7 @@
                     android:text="Login"
                     android:gravity="center"
                     android:textStyle="bold"
+                    android:textColor="@color/black"
                     android:background="@drawable/toggle_activity"
                     android:layout_weight="1"
                     android:layout_width="0dp"
@@ -68,6 +70,7 @@
                 <TextView
                     android:id="@+id/switchSignup"
                     android:text="Sign Up"
+                    android:textColor="@color/black"
                     android:gravity="center"
                     android:layout_weight="1"
                     android:layout_width="0dp"
@@ -78,6 +81,7 @@
             <EditText
                 android:id="@+id/etName"
                 android:hint="Enter your full name"
+                android:textColorHint="@color/black"
                 android:background="@drawable/input_bg"
                 android:padding="12dp"
                 android:layout_marginBottom="10dp"
@@ -89,6 +93,7 @@
             <EditText
                 android:id="@+id/etEmail"
                 android:hint="Enter your email"
+                android:textColorHint="@color/black"
                 android:background="@drawable/input_bg"
                 android:padding="12dp"
                 android:layout_marginBottom="10dp"
@@ -100,6 +105,7 @@
                 android:id="@+id/etPhone"
                 android:hint="Enter your phone number"
                 android:inputType="phone"
+                android:textColorHint="@color/black"
                 android:background="@drawable/input_bg"
                 android:padding="12dp"
                 android:layout_marginBottom="10dp"
@@ -119,6 +125,7 @@
                     android:hint="Enter password"
                     android:inputType="textPassword"
                     android:background="@null"
+                    android:textColorHint="@color/black"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"/>
 

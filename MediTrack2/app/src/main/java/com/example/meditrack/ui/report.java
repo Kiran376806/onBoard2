@@ -21,6 +21,7 @@ import com.example.meditrack.medicines.MedicineAdapter;
 import com.example.meditrack.medicines.MedicineDbHelper;
 import com.example.meditrack.medicines.MedicineModel;
 
+import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -28,7 +29,7 @@ import java.util.List;
 
 public class report extends Fragment {
 
-    TextView tvTotalMedicines, tvTotalQuantity, tvTotalPrice, tvTotalGrowth;
+    TextView tvTotalMedicines, tvTotalStock, tvTotalValue, tvLoss;
     EditText etSearchReport;
     RecyclerView rvReport;
     Button btnExportReport;
@@ -44,10 +45,11 @@ public class report extends Fragment {
 
         View v = inflater.inflate(R.layout.fragment_report, container, false);
 
+        // Initialize views
         tvTotalMedicines = v.findViewById(R.id.tvTotalMedicines);
-        tvTotalQuantity = v.findViewById(R.id.tvTotalQuantity);
-        tvTotalPrice = v.findViewById(R.id.tvTotalPrice);
-        tvTotalGrowth = v.findViewById(R.id.tvTotalGrowth);
+        tvTotalStock = v.findViewById(R.id.tvTotalStock);
+        tvTotalValue = v.findViewById(R.id.tvTotalValue);
+        tvLoss = v.findViewById(R.id.tvLoss);
         etSearchReport = v.findViewById(R.id.etSearchReport);
         rvReport = v.findViewById(R.id.rvReport);
         btnExportReport = v.findViewById(R.id.btnExportReport);
@@ -64,10 +66,13 @@ public class report extends Fragment {
 
         // Search / Filter
         etSearchReport.addTextChangedListener(new TextWatcher() {
-            public void onTextChanged(CharSequence s, int a, int b, int c) {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
                 filterMedicines(s.toString());
             }
-            public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
+            @Override
             public void afterTextChanged(Editable s) {}
         });
 
@@ -77,30 +82,34 @@ public class report extends Fragment {
         return v;
     }
 
+    // Update summary cards
     private void updateSummary() {
         int totalMedicines = list.size();
-        int totalQty = 0;
-        double totalPrice = 0;
-        int totalGrowth = 0;
+        int totalStock = 0;
+        double totalValue = 0;
+        int totalLoss = 0;
 
         String today = new SimpleDateFormat("dd/MM/yyyy").format(new Date());
 
         for (MedicineModel m : list) {
-            totalQty += m.quantity;
-            totalPrice += m.quantity * m.price;
+            totalStock += m.quantity;
+            totalValue += m.quantity * m.price;
 
-            // Total growth = medicines added today
+            // Calculate today's additions for Loss (or Growth)
             if (m.dateAdded != null && m.dateAdded.equals(today)) {
-                totalGrowth += m.quantity;
+                totalLoss += m.quantity;
             }
         }
 
-        tvTotalMedicines.setText("Total: " + totalMedicines);
-        tvTotalQuantity.setText("Stock: " + totalQty);
-        tvTotalPrice.setText("Value: ₹" + totalPrice);
-        tvTotalGrowth.setText("Growth: " + totalGrowth);
+        DecimalFormat df = new DecimalFormat("#.##");
+
+        tvTotalMedicines.setText("Medicines\n" + totalMedicines);
+        tvTotalStock.setText("Stock\n" + totalStock);
+        tvTotalValue.setText("Value\n₹" + df.format(totalValue));
+        tvLoss.setText("Loss\n₹" + df.format(totalLoss));
     }
 
+    // Filter RecyclerView list
     private void filterMedicines(String query) {
         List<MedicineModel> filtered = new ArrayList<>();
         for (MedicineModel m : list) {
@@ -112,15 +121,17 @@ public class report extends Fragment {
         adapter.updateList(filtered);
     }
 
+    // Export / Share report
     private void exportReport() {
         try {
             StringBuilder sb = new StringBuilder();
             sb.append("Medicine Report\n\n");
             sb.append(tvTotalMedicines.getText()).append("\n");
-            sb.append(tvTotalQuantity.getText()).append("\n");
-            sb.append(tvTotalPrice.getText()).append("\n");
-            sb.append(tvTotalGrowth.getText()).append("\n\n");
+            sb.append(tvTotalStock.getText()).append("\n");
+            sb.append(tvTotalValue.getText()).append("\n");
+            sb.append(tvLoss.getText()).append("\n\n");
             sb.append("Details:\n");
+
             for (MedicineModel m : list) {
                 sb.append(m.name).append(" | ")
                         .append(m.batch).append(" | ")
@@ -135,6 +146,7 @@ public class report extends Fragment {
             startActivity(Intent.createChooser(intent, "Share Report via"));
         } catch (Exception e) {
             Toast.makeText(getContext(), "Error exporting report", Toast.LENGTH_SHORT).show();
+            e.printStackTrace();
         }
     }
 }

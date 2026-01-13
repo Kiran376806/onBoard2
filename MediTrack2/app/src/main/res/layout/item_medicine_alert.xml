@@ -1,41 +1,79 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
-    android:padding="8dp"
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/item_bg">
+    android:layout_marginBottom="12dp"
+    android:elevation="5dp"
+    android:radius="14dp">
 
-    <TextView
-        android:id="@+id/tvName"
-        android:text="Medicine Name"
-        android:textStyle="bold"
-        android:textSize="14sp"
-        android:textColor="@color/black"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+    <LinearLayout
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="#FFF7ED"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
 
-    <TextView
-        android:id="@+id/tvBatch"
-        android:text="Batch: XYZ"
-        android:textSize="12sp"
-        android:textColor="@color/black"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+        <!-- Medicine Name -->
+        <TextView
+            android:id="@+id/tvName"
+            android:text="Paracetamol 500mg"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:textColor="#EA580C"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
 
-    <TextView
-        android:id="@+id/tvExpiry"
-        android:text="Exp: 15-11-2025"
-        android:textSize="12sp"
-        android:textColor="@color/black"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+        <!-- Batch -->
+        <TextView
+            android:id="@+id/tvBatch"
+            android:text="Batch: BT2501"
+            android:textSize="13sp"
+            android:textColor="#6B7280"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
 
-    <TextView
-        android:id="@+id/tvQty"
-        android:text="Stock: 10 units"
-        android:textSize="12sp"
-        android:textColor="@color/black"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
-</LinearLayout>
+        <!-- Expiry -->
+        <TextView
+            android:id="@+id/tvExpiry"
+            android:text="Expiry: 15/10/2025"
+            android:textSize="13sp"
+            android:textColor="#6B7280"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <!-- Quantity -->
+        <TextView
+            android:id="@+id/tvQty"
+            android:text="Stock: 120 units"
+            android:textSize="13sp"
+            android:textColor="#16A34A"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"/>
+
+        <!-- Action Buttons -->
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_marginTop="12dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <Button
+                android:text="Mark as Returned"
+                android:layout_weight="1"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:backgroundTint="#FFFFFF"
+                android:textColor="#111827"/>
+
+            <Button
+                android:text="Move to Sale"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:backgroundTint="#16A34A"
+                android:textColor="#FFFFFF"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>
