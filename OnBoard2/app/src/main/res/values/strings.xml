@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">OnBoard</string>
+    <string name="terms_text">
+    By signing up, you agree to our &lt;b&gt;Terms and Condition&lt;/b&gt;.
+    Learn how we use your data in our &lt;b&gt;Privacy Policy&lt;/b&gt;
+</string>
+</resources>
