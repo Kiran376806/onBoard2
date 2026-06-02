@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#E9D6D6"
+    tools:context=".MainActivity">
+
+    <!-- TOP IMAGE -->
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="330dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- IMAGE -->
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:translationY="-70dp"
+            android:src="@drawable/jewelery"/>
+
+        <!-- WHITE FADE -->
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:layout_gravity="bottom"
+            android:background="@drawable/bottom_gradient"/>
+
+        <!-- BACK BUTTON -->
+
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="48dp"
+            android:src="@drawable/back"
+            android:clickable="true"
+            android:focusable="true"
+            app:tint="#FFFFFF"/>
+
+    </FrameLayout>
+
+    <!-- MAIN CONTAINER -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="240dp"
+        android:background="@drawable/signup_bg"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- TITLE -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Create Account"
+            android:textColor="#000000"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-medium"
+            android:layout_gravity="center"
+            android:layout_marginTop="18dp"/>
+
+        <!-- SUBTITLE -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Enter your email and password"
+            android:textColor="#8C8C8C"
+            android:textSize="12sp"
+            android:fontFamily="sans-serif"
+            android:layout_gravity="center"
+            android:layout_marginTop="2dp"/>
+
+        <!-- SPACE -->
+
+        <Space
+            android:layout_width="wrap_content"
+            android:layout_height="45dp"/>
+
+        <!-- NAME -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:src="@drawable/person"
+                app:tint="#6F6F6F"/>
+
+            <EditText
+                android:id="@+id/etName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Name"
+                android:textSize="14sp"
+                android:textColor="#000000"
+                android:textColorHint="#8D8D8D"
+                android:background="@android:color/transparent"
+                android:paddingStart="8dp"
+                android:paddingBottom="6dp"
+                android:fontFamily="sans-serif"/>
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#8D8D8D"/>
+
+        <!-- EMAIL -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="14dp">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:src="@drawable/email_icon"
+                app:tint="#6F6F6F"/>
+
+            <EditText
+                android:id="@+id/etEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Email"
+                android:textSize="14sp"
+                android:textColor="#000000"
+                android:textColorHint="#8D8D8D"
+                android:background="@android:color/transparent"
+                android:paddingStart="8dp"
+                android:paddingBottom="6dp"
+                android:fontFamily="sans-serif"
+                android:inputType="textEmailAddress"/>
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#8D8D8D"/>
+
+        <!-- PASSWORD -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="14dp">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:src="@drawable/lock"
+                app:tint="#6F6F6F"/>
+
+            <EditText
+                android:id="@+id/etPassword"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Password"
+                android:textSize="14sp"
+                android:textColor="#000000"
+                android:textColorHint="#8D8D8D"
+                android:background="@android:color/transparent"
+                android:paddingStart="8dp"
+                android:paddingBottom="6dp"
+                android:fontFamily="sans-serif"
+                android:inputType="textPassword"/>
+
+            <ImageView
+                android:id="@+id/btnEye"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:src="@drawable/lock"
+                app:tint="#6F6F6F"/>
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#8D8D8D"/>
+
+        <!-- SIGNUP BUTTON -->
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnSignup"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="22dp"
+            android:text="Sign Up"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:fontFamily="sans-serif"
+            android:background="@drawable/red_button"/>
+
+        <!-- OR -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="16dp">
+
+            <View
+                android:layout_width="110dp"
+                android:layout_height="1dp"
+                android:background="#D1D1D1"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="or"
+                android:textColor="#7D7D7D"
+                android:textSize="14sp"
+                android:layout_marginHorizontal="12dp"/>
+
+            <View
+                android:layout_width="110dp"
+                android:layout_height="1dp"
+                android:background="#D1D1D1"/>
+
+        </LinearLayout>
+
+        <!-- LOGIN BUTTON -->
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnLogin"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="18dp"
+            android:text="Log in"
+            android:textAllCaps="false"
+            android:textColor="#000000"
+            android:textSize="16sp"
+            android:fontFamily="sans-serif"
+            android:background="@drawable/login_bg"/>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

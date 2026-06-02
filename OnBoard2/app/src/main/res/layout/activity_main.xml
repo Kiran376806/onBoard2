@@ -82,6 +82,7 @@
         <!-- EMAIL BUTTON -->
 
         <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnEmailSignup"
             android:layout_width="300dp"
             android:layout_height="58dp"
             android:text="Sign up with email"
@@ -91,20 +92,24 @@
             android:fontFamily="sans-serif"
             android:background="@drawable/red_button"
             android:layout_gravity="center"
-            android:layout_marginTop="32dp"/>
+            android:layout_marginTop="32dp"
+            android:clickable="true"
+            android:focusable="true"/>
 
         <!-- GOOGLE BUTTON -->
 
         <LinearLayout
+            android:id="@+id/btnGoogleSignup"
             android:layout_width="300dp"
             android:layout_height="58dp"
             android:orientation="horizontal"
             android:gravity="center"
-            android:fontFamily="sans-serif"
             android:paddingHorizontal="20dp"
             android:layout_gravity="center"
             android:background="@drawable/google_button"
-            android:layout_marginTop="15dp">
+            android:layout_marginTop="15dp"
+            android:clickable="true"
+            android:focusable="true">
 
             <ImageView
                 android:layout_width="20dp"
@@ -121,7 +126,6 @@
                 android:fontFamily="sans-serif-medium"/>
 
         </LinearLayout>
-
         <!-- SIGN IN -->
 
         <LinearLayout
@@ -140,13 +144,16 @@
                 android:textSize="13sp"/>
 
             <TextView
+                android:id="@+id/txtSignIn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif"
                 android:text="Sign in"
                 android:textColor="#E35B5B"
                 android:textSize="13sp"
-                android:textStyle="bold"/>
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true"/>
 
         </LinearLayout>
 
@@ -174,13 +181,16 @@
                     android:textColor="#B5B5B5"/>
 
                 <TextView
+                    android:id="@+id/txtTerms"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Terms and Condition"
                     android:fontFamily="sans-serif-medium"
                     android:textStyle="bold"
                     android:textSize="10sp"
-                    android:textColor="#000000"/>
+                    android:textColor="#000000"
+                    android:clickable="true"
+                    android:focusable="true"/>
 
             </LinearLayout>
 
@@ -201,13 +211,16 @@
                     android:textColor="#B5B5B5"/>
 
                 <TextView
+                    android:id="@+id/txtPrivacy"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Privacy Policy"
                     android:fontFamily="sans-serif-medium"
                     android:textStyle="bold"
                     android:textSize="10sp"
-                    android:textColor="#000000"/>
+                    android:textColor="#000000"
+                    android:clickable="true"
+                    android:focusable="true"/>
 
             </LinearLayout>
 
